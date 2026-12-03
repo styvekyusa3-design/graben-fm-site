@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1733">
+  <title>GRABEN FM — Actualités</title>
+  <meta name="description" content="Consultez les informations, articles et journaux vocaux de GRABEN FM, accessibles à tout moment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#accueil" aria-label="GRABEN FM, accueil">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>GRABEN <b>FM</b></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a class="active" href="#accueil">Accueil</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#journaux">Journaux vocaux</a>
+        <a href="#archives">Archives</a>
+      </nav>
+
+
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-noise"></div>
+      <div class="container news-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Information continue · GRABEN FM</p>
+          <h1>Les nouvelles.<br><em>Sans attendre.</em></h1>
+          <p class="hero-lead">Retrouvez nos articles, informations locales et journaux vocaux disponibles à tout moment.</p>
+          <div class="hero-actions">
+            <a class="play-button" href="#actualites">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="play-copy"><small>Lire les</small><strong>dernières infos</strong></span>
+            </a>
+            <a class="outline-button" href="#journaux">Écouter les journaux <span>↗</span></a>
+          </div>
+        </div>
+        <aside class="breaking-card">
+          <p><span></span> Dernière édition</p>
+          <h2 id="breakingTitle">L’actualité locale au cœur de votre journée</h2>
+          <small id="breakingDate">Publié aujourd’hui</small>
+        </aside>
+      </div>
+    </section>
+
+    <section class="news-toolbar" aria-label="Recherche d’actualités">
+      <div class="container toolbar-grid">
+        <label class="search-box"><span>⌕</span><input id="newsSearch" type="search" placeholder="Rechercher une information…"></label>
+        <div class="filters" id="newsFilters" aria-label="Filtrer les actualités">
+          <button class="active" data-filter="Tout" type="button">Tout</button>
+          <button data-filter="Politique" type="button">Politique</button>
+          <button data-filter="Économie" type="button">Économie</button>
+          <button data-filter="Culture" type="button">Culture</button>
+          <button data-filter="Communauté" type="button">Communauté</button>
+        </div>
+      </div>
+      <div class="container"><p id="cloudStatus" class="cloud-status" role="status" aria-live="polite"></p></div>
+    </section>
+
+    <section class="schedule section" id="journaux">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">À écouter quand vous voulez</p><h2>Les journaux vocaux</h2></div>
+        </div>
+
+        <div class="journal-grid" id="journalGrid"></div>
+      </div>
+    </section>
+
+    <section class="news section" id="actualites">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">Le fil GRABEN</p><h2>À la une</h2></div>
+          <span id="articleCount" class="article-count">3 publications</span>
+        </div>
+        <div class="articles-grid" id="articlesGrid"></div>
+      </div>
+    </section>
+
+    <section class="archives section" id="archives">
+      <div class="container archive-box">
+        <div><p class="section-kicker">Conserver l’information</p><h2>Toutes les publications restent accessibles.</h2></div>
+        <button id="clearFilters" type="button">Voir toutes les archives <span>→</span></button>
+      </div>
+    </section>
+
+    <dialog id="articleDialog" class="article-dialog">
+      <article>
+        <button id="closeArticle" type="button" aria-label="Fermer">×</button>
+        <p id="articleDialogMeta" class="section-kicker"></p>
+        <h2 id="articleDialogTitle"></h2>
+        <img id="articleDialogImage" class="article-dialog-image" alt="" hidden>
+        <div id="articleDialogBody"></div>
+        <p id="articleAudioMessage" class="publish-message error" role="status" aria-live="polite"></p>
+        <audio id="articleAudio" controls></audio>
+      </article>
+    </dialog>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand footer-brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>GRABEN <b>FM</b></span></div>
+      <p>L’information locale, accessible à tous.</p>
+      <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">▶</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="public.js"></script>
+</body>
+</html>
